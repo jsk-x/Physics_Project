@@ -19,7 +19,8 @@ namespace game {
             launch.yaw = Clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
         if (input.keys[1])
             launch.yaw = Clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
-        _pitch = Clamp(_pitch + 1 * kPitchRate * dt, kPitchMin, kPitchMax);
+        if(input.keys[2]) launch.pitch = Clamp(launch.pitch - kPitchRate * dt, kPitchMin, kPitchMax);
+        if (input.keys[3]) launch.pitch = Clamp(launch.pitch + kPitchRate * dt, kPitchMin, kPitchMax);
         _speed = Clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
 
         if (input.keys[6]) _kind = ProjectileKind::Standard;

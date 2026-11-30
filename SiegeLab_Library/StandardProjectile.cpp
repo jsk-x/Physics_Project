@@ -2,7 +2,7 @@
 
 StandardProjectile::StandardProjectile()
 {
-	
+	color = RED;
 }
 
 void StandardProjectile::configurePhysics()
