@@ -15,6 +15,7 @@
 namespace {
 	constexpr float kgravity = 9.81f;
 	Vector3 PositionAt(const game::ShotSettings& s, float t) {
+		Vector3 position(1.f, 0.f, 0.f);
 
 	}
 }

@@ -11,4 +11,3 @@ public:
 	Camera3D getCamera();
 	void update(InputController::InputsSnapshot& input, cyclone::real dt);
 };
-

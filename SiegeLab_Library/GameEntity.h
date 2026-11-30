@@ -7,6 +7,8 @@ public:
 
     virtual void draw() = 0;
 
+    virtual void configurePhysics() {}
+
     virtual void registerPhysics(cyclone::World world) = 0;
 
     virtual void unregisterColliders() {}

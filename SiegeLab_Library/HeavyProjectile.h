@@ -6,6 +6,6 @@ class HeavyProjectile : public Projectile
 public:
 
 	HeavyProjectile();
-	void configurePhysics();
+	void configurePhysics() override;
 };
 
