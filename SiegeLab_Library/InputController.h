@@ -27,6 +27,6 @@ public:
 	InputsSnapshot capture();
 
 private:
+	int raylibKeys[(unsigned)InputKey::kCount] = { KEY_D, KEY_Q, KEY_Q, KEY_Z, KEY_S, KEY_A, KEY_E, KEY_ONE, KEY_TWO, KEY_R };
 	InputsSnapshot m_snapshot;
 };
-
