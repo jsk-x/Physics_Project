@@ -119,7 +119,7 @@
       <LanguageStandard>stdcpp23</LanguageStandard>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>..\Cyclone\include;$(SolutionDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\packages\raylib.6.2.0\build\native\include;..\Cyclone\include;$(SolutionDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -167,10 +167,12 @@
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="StandardProjectile.h" />
     <ClInclude Include="ShotSettings.h" />
+    <ClInclude Include="TrajectoryPredictor.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="HeavyProjectile.cpp" />
     <ClCompile Include="InputController.cpp" />
     <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="OrbitCamera.cpp" />
@@ -182,6 +184,7 @@
     </ClCompile>
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="TrajectoryPredictor.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">

@@ -2,6 +2,7 @@
 #include "framework.h"
 
 #include "Game.h"
+#include "InputController.h"
 #include "CameraManager.h"
 #include "ObjPool.h"
 #include "Launcher.h"
@@ -10,6 +11,13 @@
 #include "HeavyProjectile.h"
 
 #include "raylib.h"
+
+namespace {
+	constexpr float kgravity = 9.81f;
+	Vector3 PositionAt(const game::ShotSettings& s, float t) {
+
+	}
+}
 
 void Game::Run()
 {
