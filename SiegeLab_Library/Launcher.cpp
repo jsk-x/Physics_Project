@@ -6,6 +6,12 @@ namespace game {
         constexpr float kYawRate = 30.f;
         constexpr float kPitchRate = 30.f;
         constexpr float kSpeedRate = 6.f;
+
+        bool isDown(const InputController::InputsSnapshot& input,
+            InputController::InputKey key)
+        {
+            return input.keys[static_cast<unsigned>(key)];
+        }
     }
 
     Launcher::Launcher(Vector3 origin)
@@ -15,17 +21,21 @@ namespace game {
 
     void Launcher::aim(InputController::InputsSnapshot& input, float dt)
     {
-        if (input.keys[0])
-            launch.yaw = Clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
-        if (input.keys[1])
-            launch.yaw = Clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
-        _pitch = Clamp(_pitch + 1 * kPitchRate * dt, kPitchMin, kPitchMax);
-        _speed = Clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
+        using Key = InputController::InputKey;
 
-        if (input.keys[6]) _kind = ProjectileKind::Standard;
-        if (input.keys[7]) _kind = ProjectileKind::Heavy;
+        if (isDown(input, Key::kRight)) launch.yaw = Clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
+        if (isDown(input, Key::kLeft)) launch.yaw = Clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
+        if (isDown(input, Key::kUp)) launch.pitch = Clamp(launch.pitch - kYawRate * dt, kYawMin, kYawMax);
+        if (isDown(input, Key::kDown)) launch.pitch = Clamp(launch.pitch + kYawRate * dt, kYawMin, kYawMax);
+        if (isDown(input, Key::kSpeedUp)) _speed = Clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
+        if (isDown(input, Key::kSpeedDown)) _speed = Clamp(_speed - 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
 
-        if (input.keys[9]) _proj.fire(shotSettings());
+        if (isDown(input, Key::kSelectStandard))
+            _kind = ProjectileKind::Standard;
+        if (isDown(input, Key::kSelectHeavy))
+            _kind = ProjectileKind::Heavy;
+
+        if (isDown(input, Key::kSpace)) _proj.fire(shotSettings());
     }
 
     ShotSettings Launcher::shotSettings() const
