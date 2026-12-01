@@ -18,8 +18,7 @@ void Projectile::draw()
 	DrawSphere(position, m_sphere.radius, RED);
 }
 
-void Projectile::registerPhysics(PhysicsWorld world)
+void Projectile::registerPhysics(PhysicsWorld& world)
 {
-	world.registerSphere();
-	world.registerBox()
+	world.registerSphere(m_id, m_body, m_sphere);
 }

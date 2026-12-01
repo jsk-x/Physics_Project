@@ -1,6 +1,7 @@
 #include "pch.h"
 #include <ObjPool.h>
 #include <StandardProjectile.h>
+#include <HeavyProjectile.h>
 #include <OrbitCamera.h>
 #include <InputController.h>
 #include <Launcher.h>
@@ -138,6 +139,7 @@ TEST(PW_T1, PW01) {
     game::EntityId id = pool.create<StandardProjectile>();
     
     Projectile* entity = pool.get(id);
+    entity->setEntityID(id);
     StandardProjectile* proj = static_cast<StandardProjectile*>(entity);
 
     EXPECT_EQ(world.registerSize(), 0);
@@ -152,7 +154,11 @@ TEST(PW_T1, PW01) {
 
 TEST(PW_T1, PW02) {
 
+    PhysicsWorld world;
+    game::ObjectPool<Projectile, 2> pool;
 
+    game::EntityId idA = pool.create<StandardProjectile>();
+    game::EntityId idB = pool.create<HeavyProjectile>();
 
 }
 

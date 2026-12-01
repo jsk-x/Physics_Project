@@ -17,12 +17,13 @@ void PhysicsWorld::registerPlane(cyclone::CollisionPlane plane)
 
 void PhysicsWorld::unregisterObject(game::EntityId id)
 {
-	std::remove_if(reg.begin(), reg.end(),
-		[&id](PhysicsRegistration& regs)
+	for (auto it = reg.begin(); it != reg.end();)		
 		{
-			if (regs.id == id) return true;
-			else return false;
-		});
+			if ((*it).id == id)
+				it = reg.erase(it);
+			else
+				++it;
+		};
 }
 
 void PhysicsWorld::step(float dt)

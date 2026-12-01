@@ -17,12 +17,11 @@ public:
 	Projectile();
 	void fire(game::ShotSettings settings);
 	void draw() override;
-	void registerPhysics(PhysicsWorld world) override;
+	void registerPhysics(PhysicsWorld& world) override;
 
 protected:
 
 	cyclone::CollisionSphere m_sphere;
-
 	game::Color color;
 };
 
