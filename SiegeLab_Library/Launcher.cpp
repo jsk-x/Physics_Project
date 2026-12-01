@@ -1,4 +1,6 @@
 #include "Launcher.h"
+#include <algorithm>
+#include <cyclone/core.h>
 
 namespace game {
 
@@ -8,7 +10,7 @@ namespace game {
         constexpr float kSpeedRate = 6.f;
     }
 
-    Launcher::Launcher(Vector3 origin)
+    Launcher::Launcher(cyclone::Vector3 origin)
         : origin_(origin)
     {
     }
@@ -16,27 +18,30 @@ namespace game {
     void Launcher::aim(InputController::InputsSnapshot& input, float dt)
     {
         if (input.keys[0])
-            launch.yaw = Clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
+            launch.yaw = std::clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
         if (input.keys[1])
-            launch.yaw = Clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
-        if(input.keys[2]) launch.pitch = Clamp(launch.pitch - kPitchRate * dt, kPitchMin, kPitchMax);
-        if (input.keys[3]) launch.pitch = Clamp(launch.pitch + kPitchRate * dt, kPitchMin, kPitchMax);
-        _speed = Clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
+            launch.yaw = std::clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
+        if(input.keys[2]) launch.pitch = std::clamp(launch.pitch - kPitchRate * dt, kPitchMin, kPitchMax);
+        if (input.keys[3]) launch.pitch = std::clamp(launch.pitch + kPitchRate * dt, kPitchMin, kPitchMax);
+        _speed = std::clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
 
         if (input.keys[6]) _kind = ProjectileKind::Standard;
         if (input.keys[7]) _kind = ProjectileKind::Heavy;
 
-        if (input.keys[9]) _proj.fire(shotSettings());
+        if (input.keys[9]) _proj->fire(shotSettings());
     }
 
     ShotSettings Launcher::shotSettings() const
     {
-        const Matrix rotation = MatrixMultiply(
-            MatrixRotateZ(_pitch * DEG2RAD),
-            MatrixRotateY(-_yaw * DEG2RAD));
+        float alpha = _pitch * DEG2RAD;
+        float beta = _yaw * DEG2RAD;
 
-        const Vector3 direction = Vector3Normalize(
-            Vector3Transform(Vector3{ 1.f, 0.f, 0.f }, rotation));
+        cyclone::Vector3 direction;
+
+        direction.x = cos(alpha) * sin(beta);
+        direction.y = sin(alpha);
+        direction.z = cos(alpha) * cos(beta);
+
 
         return ShotSettings{ origin_, direction, _speed, _kind };
     }

@@ -2,7 +2,7 @@
 #include "raymath.h"
 #include <iostream>
 
-void OrbitCamera::update(InputController::InputsSnapshot& input, cyclone::real& dt)
+void OrbitCamera::update(InputController::InputsSnapshot& input, float dt)
 {
 	/*if (input.data[(unsigned)InputController::InputKey::kRight]) m_position.x += 0.5;
 	if (input.data[(unsigned)InputController::InputKey::kLeft]) m_position.x -= 0.5;

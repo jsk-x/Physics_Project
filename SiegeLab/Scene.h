@@ -25,10 +25,10 @@ namespace game {
     public:
         EntityId create(T value) {
             for (int i = 0; i < Capacity; ++i) {
-                if (!slots_[i].alive) {
-                    slots_[i].value = std::move(value);
-                    slots_[i].alive = true;
-                    return EntityId{ i, slots_[i].generation };
+                if (!_slots[i].alive) {
+                    _slots[i].value = std::move(value);
+                    _slots[i].alive = true;
+                    return EntityId{ i, _slots[i].generation };
                 }
             }
             return kInvalidEntityId;
@@ -38,7 +38,7 @@ namespace game {
             if (!isAlive(id)) {
                 return nullptr;
             }
-            return &slots_[id.slot].value;
+            return &_slots[id.slot].value;
         }
 
         bool destroy(EntityId id) {
@@ -46,14 +46,14 @@ namespace game {
                 return false;
             }
 
-            reset(slots_[id.slot]);
+            reset(_slots[id.slot]);
             return true;
         }
 
         using Callback = void (*)(T&);
 
         void forEach(Callback func) {
-            for (Slot& slot : slots_) {
+            for (Slot& slot : _slots) {
                 if (slot.alive) {
                     func(slot.value);
                 }
@@ -61,7 +61,7 @@ namespace game {
         }
 
         void clear() {
-            for (Slot& slot : slots_) {
+            for (Slot& slot : _slots) {
                 if (slot.alive) {
                     reset(slot);
                 }
@@ -79,8 +79,8 @@ namespace game {
             if (id.slot < 0 || id.slot >= Capacity) {
                 return false;
             }
-            return slots_[id.slot].alive &&
-                slots_[id.slot].generation == id.generation;
+            return _slots[id.slot].alive &&
+                _slots[id.slot].generation == id.generation;
         }
 
         void reset(Slot& slot) {
@@ -88,7 +88,7 @@ namespace game {
             slot.alive = false;
             ++slot.generation;
         }
-        std::array<Slot, Capacity> slots_;
+        std::array<Slot, Capacity> _slots;
     };
 
 }

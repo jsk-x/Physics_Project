@@ -12,7 +12,7 @@ Camera3D CameraManager::getCamera()
 	return m_currentCamera->getCamera();
 }
 
-void CameraManager::update(InputController::InputsSnapshot& input, cyclone::real dt)
+void CameraManager::update(InputController::InputsSnapshot& input, float dt)
 {
 	return m_currentCamera->update(input, dt);
 }

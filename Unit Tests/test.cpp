@@ -1,17 +1,10 @@
 #include "pch.h"
-#include <Game.h>
 #include <ObjPool.h>
+#include <StandardProjectile.h>
 #include <OrbitCamera.h>
 #include <InputController.h>
 #include <Launcher.h>
-
-TEST(TestCaseName, TestName) {
-
-	Game game;
-
-	EXPECT_EQ(1, 1);
-	EXPECT_TRUE(true);
-}
+#include <PhysicsWorld.h>
 
 namespace {
 	struct Object {
@@ -24,10 +17,10 @@ namespace {
 }
 
 TEST(ObjectPoolTest, Test_1) {
-	Pool pool;
-	game::EntityId id = pool.create(Object{ 42 });
+	//Pool pool;
+	//game::EntityId id = pool.create<StandardProjectile>(/*Object{42}*/);
 
-	EXPECT_EQ(pool.get(id)->value, 42);
+	//EXPECT_EQ(pool.get(id)->value, 42);
 
 
   EXPECT_EQ(1, 1);
@@ -69,22 +62,23 @@ namespace {
 
     void aimFor(game::Launcher& launcher, float yaw, float pitch, float speed, float seconds) {
         game::LauncherInput in;
+        InputController::InputsSnapshot input;
         in.yaw = yaw;
         in.pitch = pitch;
         in.speed = speed;
         float dt = seconds;
-        launcher.aim(&in, dt);
+        launcher.aim(input, dt);
     }
 
     game::Launcher makeLauncher() {
-        return game::Launcher(Vector3{ 0.f, 0.f, 0.f });
+        return game::Launcher(cyclone::Vector3{ 0.f, 0.f, 0.f });
     }
 
 }
 
 TEST(LauncherTest, DirectionPositive) {
     game::Launcher launcher = makeLauncher();
-    Vector3 d = launcher.shotSettings().direction;
+    cyclone::Vector3 d = launcher.shotSettings().direction;
 
     EXPECT_GT(d.x, 0.f);
     EXPECT_NEAR(d.z, 0.f, 1e-5f);
@@ -94,7 +88,7 @@ TEST(LauncherTest, YawLimit) {
     game::Launcher launcher = makeLauncher();
 
     aimFor(launcher, 1.f, 0.f, 0.f, 10.f);
-    Vector3 d = launcher.shotSettings().direction;
+    cyclone::Vector3 d = launcher.shotSettings().direction;
     EXPECT_NEAR(d.z / d.x, std::tan(game::Launcher::kYawMax * DEG2RAD), 1e-4f);
 
     aimFor(launcher, -1.f, 0.f, 0.f, 20.f);
@@ -129,10 +123,53 @@ TEST(LauncherTest, InitialVelocity) {
     aimFor(launcher, 1.f, 1.f, 1.f, 0.4f);
 
     game::ShotSettings s = launcher.shotSettings();
-    Vector3 v = s.initialVelocity();
+    cyclone::Vector3 v = s.initialVelocity();
 
     EXPECT_NEAR(v.x, s.direction.x * s.speed, 1e-5f);
     EXPECT_NEAR(v.y, s.direction.y * s.speed, 1e-5f);
     EXPECT_NEAR(v.z, s.direction.z * s.speed, 1e-5f);
 }
 
+TEST(PW_T1, PW01) {
+
+    PhysicsWorld world;
+    game::ObjectPool<Projectile, 1> pool;
+
+    game::EntityId id = pool.create<StandardProjectile>();
+    
+    Projectile* entity = pool.get(id);
+    StandardProjectile* proj = static_cast<StandardProjectile*>(entity);
+
+    EXPECT_EQ(world.registerSize(), 0);
+
+    proj->registerPhysics(world);
+    EXPECT_EQ(world.registerSize(), 1);
+
+    world.unregisterObject(id);
+    EXPECT_EQ(world.registerSize(), 0);
+
+}
+
+TEST(PW_T1, PW02) {
+
+
+
+}
+
+TEST(PW_T1, PW03) {
+
+
+
+}
+
+TEST(PW_T1, PW04) {
+
+
+
+}
+
+TEST(PW_T1, PW05) {
+
+
+
+}

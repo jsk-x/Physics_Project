@@ -1,5 +1,4 @@
 #include "InputController.h"
-#include "raylib.h"
 
 InputController::InputsSnapshot InputController::capture()
 {

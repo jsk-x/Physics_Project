@@ -1,5 +1,6 @@
 #pragma once
 #include <cyclone/world.h>
+#include "PhysicsWorld.h"
 
 class GameEntity {
 public:
@@ -7,11 +8,14 @@ public:
 
     virtual void draw() = 0;
 
-    virtual void registerPhysics(cyclone::World world) = 0;
+    virtual void registerPhysics(PhysicsWorld world) = 0;
 
-    virtual void unregisterColliders() {}
+    virtual void configurePhysics() = 0;
+
+    virtual void unregisterColliders() = 0;
 
 protected:
+
 
     cyclone::RigidBody m_body;
 };

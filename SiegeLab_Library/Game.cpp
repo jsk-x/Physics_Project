@@ -8,6 +8,7 @@
 #include "GameEntity.h"
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
+#include "InputController.h"
 
 #include "raylib.h"
 

@@ -19,18 +19,18 @@ namespace game {
         static constexpr float kPitchMin = 5.f, kPitchMax = 55.f;
         static constexpr float kSpeedMin = 8.f, kSpeedMax = 22.f;
 
-        explicit Launcher(Vector3 origin);
+        explicit Launcher(cyclone::Vector3 origin);
 
         void aim(InputController::InputsSnapshot& input, float dt);
         ShotSettings shotSettings() const;
 
     private:
-        Vector3 origin_;
+        cyclone::Vector3 origin_;
         float _yaw = 0.f;
         float _pitch = kPitchMin;
         float _speed = kSpeedMin;
         LauncherInput launch;
-        Projectile _proj;
+        Projectile* _proj;
         ProjectileKind _kind = ProjectileKind::Standard;
     };
 }

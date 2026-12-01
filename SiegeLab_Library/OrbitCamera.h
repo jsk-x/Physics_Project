@@ -8,10 +8,10 @@ class OrbitCamera : public ICameraController
 public:
 	struct Objects
 	{
-		cyclone::real rotationSpeed = 0.25;
-		cyclone::real yaw = 45;
-		cyclone::real pitch = 45;
-		cyclone::real dist;
+		float rotationSpeed = 0.25;
+		float yaw = 45;
+		float pitch = 45;
+		float dist;
 
 		void clear()
 		{
@@ -29,7 +29,7 @@ public:
 
 public:
 
-	void update(InputController::InputsSnapshot &input, cyclone::real &dt) override;
+	void update(InputController::InputsSnapshot &input, float dt) override;
 
 	// Hérité via ICameraController
 	Camera3D getCamera() override;

@@ -111,6 +111,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">
+      <Project>{6023792b-c9c2-4fae-a3f2-6e68eb6d5b94}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\SiegeLab_Library\SiegeLab_Library.vcxproj">
       <Project>{c034a437-ebea-479c-aa26-67f6f45dbca7}</Project>
     </ProjectReference>

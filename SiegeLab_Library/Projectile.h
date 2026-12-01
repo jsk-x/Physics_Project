@@ -1,9 +1,15 @@
 #pragma once
+#include <cyclone/collide_fine.h>
+
 #include "GameEntity.h"
 #include "ShotSettings.h"
-#include <cyclone/collide_fine.h>
-#include "raylib.h"
+#include "PhysicsWorld.h"
 
+namespace game {
+	struct Color {
+
+	};
+}
 class Projectile : public GameEntity
 {
 public:
@@ -11,12 +17,12 @@ public:
 	Projectile();
 	void fire(game::ShotSettings settings);
 	void draw() override;
-	void registerPhysics(cyclone::World world) override;
+	void registerPhysics(PhysicsWorld world) override;
 
 protected:
 
 	cyclone::CollisionSphere m_sphere;
 
-	Color color;
+	game::Color color;
 };
 

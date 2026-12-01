@@ -6,6 +6,9 @@ class StandardProjectile : public Projectile
 public:
 
 	StandardProjectile();
-	void configurePhysics();
+	void configurePhysics() override;
+
+	// Hérité via Projectile
+	void unregisterColliders() override;
 };
 

@@ -9,6 +9,6 @@ private:
 public:
 	CameraManager();
 	Camera3D getCamera();
-	void update(InputController::InputsSnapshot& input, cyclone::real dt);
+	void update(InputController::InputsSnapshot& input, float dt);
 };
 

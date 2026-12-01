@@ -1,5 +1,5 @@
 #include "Projectile.h"
-#include "InputController.h"
+#include "raylib.h"
 
 Projectile::Projectile()
 {
@@ -15,10 +15,11 @@ void Projectile::draw()
 	cyclone::Vector3 cyclonePosition = m_body.getPosition();
 	Vector3 position(cyclonePosition.x,cyclonePosition.y,cyclonePosition.z);
 
-	DrawSphere(position, m_sphere.radius, color);
+	DrawSphere(position, m_sphere.radius, RED);
 }
 
-void Projectile::registerPhysics(cyclone::World world)
+void Projectile::registerPhysics(PhysicsWorld world)
 {
-	
+	world.registerSphere();
+	world.registerBox()
 }
