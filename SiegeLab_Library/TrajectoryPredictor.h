@@ -1,14 +1,19 @@
 #pragma once
-#include "cyclone\body.h"
-#include "GameEntity.h"
-#include "Launcher.h"
+#include <vector>
 #include "ShotSettings.h"
-#include <cyclone/collide_fine.h>
-#include "raylib.h"
+#include "ObstacleSnapshot.h"
 
-class TrajectoryPredictor
-{
-public:
-	void predictUntilFirstContact(game::ShotSettings settings);
-	
-};
+namespace game {
+
+    class TrajectoryPredictor {
+    public:
+        static constexpr float kStep = 1.f / 60.f;
+        static constexpr int kMaxSteps = 600;
+
+        std::vector<Vector3> predictUntilFirstContact(
+            const ShotSettings& settings,
+            const std::vector<ObstacleSnapshot>& obstacles,
+            int maxSteps = kMaxSteps) const;
+    };
+
+}

@@ -136,3 +136,17 @@ TEST(LauncherTest, InitialVelocity) {
     EXPECT_NEAR(v.z, s.direction.z * s.speed, 1e-5f);
 }
 
+// T02 : un tir tendu s'arrete sur la face du pilier.
+TEST(TrajectoryPredictor, T02_StopsOnPillar)
+{
+    const game::TrajectoryPredictor predictor;
+
+    const std::vector<Vector3> path = predictor.predictUntilFirstContact(
+        tests::makeShot(Vector3{ 0.f, 2.f, 0.f }, 5.f, 15.f),
+        tests::makeObstacles());
+
+    EXPECT_GT(path.back().x, 8.6f);
+    EXPECT_LT(path.back().x, 9.f);
+    EXPECT_GT(path.back().y, 0.f);
+}
+
