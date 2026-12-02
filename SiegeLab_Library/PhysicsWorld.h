@@ -2,7 +2,8 @@
 
 #include "PhysicsRegistration.h"
 
-class PhysicsWorld {
+class PhysicsWorld
+{
 
 public:
 
@@ -18,5 +19,5 @@ public:
 private:
 
 	std::vector<PhysicsRegistration> reg;
-
+	std::array<cyclone::CollisionData, 4> m_collisionData;
 };

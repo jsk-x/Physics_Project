@@ -33,9 +33,11 @@ void PhysicsWorld::step(float dt)
 		if (reg[i].m_body->getInverseMass() <= 0)
 			continue;
 
+		reg[i].m_body->clearAccumulators();
+		reg[i].m_body->calculateDerivedData();
 		reg[i].m_body->integrate(dt);
+		reg[i].m_collider->calculateInternals();
 	}
-
 }
 
 void PhysicsWorld::reset()

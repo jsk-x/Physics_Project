@@ -3,6 +3,9 @@
 
 Projectile::Projectile()
 {
+	m_sphere.body = &m_body;
+
+	m_sphere.radius = 0.5;
 }
 
 void Projectile::fire(game::ShotSettings settings)

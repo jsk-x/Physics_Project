@@ -15,6 +15,7 @@ class Projectile : public GameEntity
 public:
 	
 	Projectile();
+	void init();
 	void fire(game::ShotSettings settings);
 	void draw() override;
 	void registerPhysics(PhysicsWorld& world) override;

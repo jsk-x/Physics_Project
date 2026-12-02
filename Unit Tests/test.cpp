@@ -157,13 +157,36 @@ TEST(PW_T1, PW02) {
     PhysicsWorld world;
     game::ObjectPool<Projectile, 2> pool;
 
-    game::EntityId idA = pool.create<StandardProjectile>();
-    game::EntityId idB = pool.create<HeavyProjectile>();
+    game::EntityId id = pool.create<StandardProjectile>();
+
+    Projectile* entity = pool.get(id);
+    entity->setEntityID(id);
+
+    entity->setPosition({ 0, 20, 0 });
+    entity->setMass(1);
+    entity->setAcceleration({ 0, -9.81, 0 });
+    entity->setDamping(1, 1);
+
+    entity->registerPhysics(world);
+
+    for (int step = 0; step < 60; ++step)
+        world.step(1.f / 60.f);
+
+    EXPECT_EQ(1, 1);
 
 }
 
 TEST(PW_T1, PW03) {
 
+    PhysicsWorld world;
+    game::ObjectPool<Projectile, 2> pool;
+
+    game::EntityId id = pool.create<StandardProjectile>();
+
+    Projectile* entity = pool.get(id);
+    entity->setEntityID(id);
+
+    entity->registerPhysics(world);
 
 
 }
@@ -175,6 +198,12 @@ TEST(PW_T1, PW04) {
 }
 
 TEST(PW_T1, PW05) {
+
+
+
+}
+
+TEST(PW_T1, PW06) {
 
 
 
