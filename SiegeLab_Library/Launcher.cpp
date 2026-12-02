@@ -1,3 +1,4 @@
+
 #include "Launcher.h"
 
 namespace game {
@@ -19,29 +20,53 @@ namespace game {
     {
     }
 
-    void Launcher::aim(InputController::InputsSnapshot& input, float dt)
+    std::optional<ShotSettings> Launcher::aim(
+        InputController::InputsSnapshot& input,
+        float dt)
     {
         using Key = InputController::InputKey;
 
-        if (isDown(input, Key::kRight)) launch.yaw = Clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
-        if (isDown(input, Key::kLeft)) launch.yaw = Clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
-        if (isDown(input, Key::kUp)) launch.pitch = Clamp(launch.pitch - kYawRate * dt, kYawMin, kYawMax);
-        if (isDown(input, Key::kDown)) launch.pitch = Clamp(launch.pitch + kYawRate * dt, kYawMin, kYawMax);
-        if (isDown(input, Key::kSpeedUp)) _speed = Clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
-        if (isDown(input, Key::kSpeedDown)) _speed = Clamp(_speed - 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
+        if (isDown(input, Key::kRight))
+            _yaw = Clamp(_yaw - kYawRate * dt, kYawMin, kYawMax);
+
+        if (isDown(input, Key::kLeft))
+            _yaw = Clamp(_yaw + kYawRate * dt, kYawMin, kYawMax);
+
+        if (isDown(input, Key::kUp))
+            _pitch = Clamp(_pitch + kPitchRate * dt, kPitchMin, kPitchMax);
+
+        if (isDown(input, Key::kDown))
+            _pitch = Clamp(_pitch - kPitchRate * dt, kPitchMin, kPitchMax);
+
+        if (isDown(input, Key::kSpeedUp))
+            _speed = Clamp(_speed + kSpeedRate * dt, kSpeedMin, kSpeedMax);
+
+        if (isDown(input, Key::kSpeedDown))
+            _speed = Clamp(_speed - kSpeedRate * dt, kSpeedMin, kSpeedMax);
 
         if (isDown(input, Key::kSelectStandard))
             _kind = ProjectileKind::Standard;
+
         if (isDown(input, Key::kSelectHeavy))
             _kind = ProjectileKind::Heavy;
 
-        if (isDown(input, Key::kSpace)) _proj.fire(shotSettings());
+        const bool spaceDown = isDown(input, Key::kSpace);
+
+        if (spaceDown && !_spaceWasDown)
+        {
+            _spaceWasDown = true;
+            return shotSettings();
+        }
+
+        _spaceWasDown = spaceDown;
+
+        return std::nullopt;
     }
 
     ShotSettings Launcher::shotSettings() const
     {
         const Matrix rotation = MatrixMultiply(
-            MatrixRotateZ(_pitch * DEG2RAD),
+            MatrixRotateZ(-_pitch * DEG2RAD),
             MatrixRotateY(-_yaw * DEG2RAD));
 
         const Vector3 direction = Vector3Normalize(

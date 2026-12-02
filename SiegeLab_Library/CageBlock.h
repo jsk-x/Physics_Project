@@ -1,8 +1,12 @@
 #pragma once
+
 #include "Block.h"
 
-class CageBlock : public GameEntity
+class CageBlock : public Block
 {
-	void configurePhysics() override;
-	void draw() override;
+public:
+    float breakThreshold;
+
+    void configurePhysics() override;
+    void draw() override;
 };

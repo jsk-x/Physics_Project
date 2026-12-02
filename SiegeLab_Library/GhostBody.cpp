@@ -15,7 +15,7 @@ namespace game {
         m_body.setPosition(shot.origin.x, shot.origin.y, shot.origin.z);
         m_body.setOrientation(1, 0, 0, 0);
         m_body.setVelocity(v.x, v.y, v.z);
-        m_body.setAcceleration(0, -kGravity, 0);
+        m_body.setAcceleration(0, kGravity, 0);
         m_body.setAwake(true);
         m_body.calculateDerivedData();
 

@@ -1,7 +1,10 @@
 #pragma once
+
 #include "Block.h"
 
-class CubeBlock : public GameEntity
+class CubeBlock : public Block
 {
-	void configurePhysics() override;
+public:
+    void configurePhysics() override;
+    void draw() override;
 };

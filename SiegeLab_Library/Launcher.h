@@ -1,6 +1,5 @@
 #pragma once
 #include <optional>
-#include "Projectile.h"
 #include "InputController.h"
 #include "ShotSettings.h"
 
@@ -21,7 +20,9 @@ namespace game {
 
         explicit Launcher(Vector3 origin);
 
-        void aim(InputController::InputsSnapshot& input, float dt);
+        std::optional<ShotSettings> aim(
+            InputController::InputsSnapshot& input,
+            float dt);
         ShotSettings shotSettings() const;
 
     private:
@@ -30,7 +31,7 @@ namespace game {
         float _pitch = kPitchMin;
         float _speed = kSpeedMin;
         LauncherInput launch;
-        Projectile _proj;
+        bool _spaceWasDown = false;
         ProjectileKind _kind = ProjectileKind::Standard;
     };
 }

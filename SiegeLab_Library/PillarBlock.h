@@ -1,7 +1,10 @@
 #pragma once
+
 #include "Block.h"
 
-class PillarBlock : public GameEntity
+class PillarBlock : public Block
 {
-	void configurePhysics() override;
+public:
+    void configurePhysics() override;
+    void draw() override;
 };

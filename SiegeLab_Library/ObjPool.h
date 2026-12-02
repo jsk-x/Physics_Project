@@ -61,6 +61,10 @@ namespace game {
             }
         }
 
+        ~ObjectPool() {
+            clear();
+        }
+
     private:
         struct Slot {
             T* value;
@@ -77,6 +81,7 @@ namespace game {
         }
 
         void reset(Slot& slot) {
+            delete slot.value;
             slot.value = nullptr;
             slot.alive = false;
             ++slot.generation;

@@ -68,10 +68,13 @@ namespace game {
             for (const cyclone::CollisionPlane& plane : ghost.planes)
             {
                 data.reset(8);
-                if (cyclone::CollisionDetector::sphereAndHalfSpace(
-                    sphere, plane, &data) > 0)
+
+                cyclone::Vector3 position = sphere.getAxis(3);
+
+                if (position.y - sphere.radius <= plane.offset) // à corriger
                     return true;
             }
+
             for (const cyclone::CollisionBox& box : ghost.boxes)
             {
                 data.reset(8);
@@ -90,6 +93,8 @@ namespace game {
         int maxSteps) const
     {
         GhostBody ghost(settings);
+        Vector3 start = ghost.position();
+
         const GhostObstacles scene = buildObstacles(obstacles);
 
         std::vector<Vector3> path;
@@ -98,6 +103,9 @@ namespace game {
         for (int step = 0; step < maxSteps; ++step)
         {
             ghost.step(kStep);
+
+            Vector3 current = ghost.position();
+
             path.push_back(ghost.position());
             if (touchesAny(ghost.collider(), scene))
                 return path;

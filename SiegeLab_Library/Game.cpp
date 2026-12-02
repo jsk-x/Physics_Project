@@ -1,3 +1,4 @@
+
 #include "pch.h"
 #include "framework.h"
 
@@ -7,71 +8,143 @@
 #include "ObjPool.h"
 #include "Launcher.h"
 #include "GameEntity.h"
+#include "Projectile.h"
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
+#include "LevelBuilder.h"
+#include "TrajectoryPredictor.h"
+#include "ObstacleSnapshot.h"
 
 #include "raylib.h"
 
-namespace {
-	constexpr double positionAt() {
-
-	}
-}
+#include <optional>
+#include <vector>
 
 void Game::Run()
 {
-	// Tell the window to use vsync and work on high DPI displays
-	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+    SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
-	const int height = 800;
-	const int width = 600;
+    const int width = 800;
+    const int height = 600;
 
-	game::ObjectPool<GameEntity, 2> pool;
-	pool.create<StandardProjectile>();
-	pool.create<HeavyProjectile>();
-	// Create the window and OpenGL context
-	InitWindow(height, width, "Hello Raylib");
-	CameraManager cams;
+    InitWindow(width, height, "Hello Raylib");
 
-	InputController inputs;
+    // Pool de deux projectiles
+    game::ObjectPool<GameEntity, 2> pool;
 
-	Vector3 cube = { 0.0f, -1.0f, 0.0f };
+    game::EntityId standardId =
+        pool.create<StandardProjectile>();
 
-	DisableCursor();
+    game::EntityId heavyId =
+        pool.create<HeavyProjectile>();
 
-	SetTargetFPS(60);
+    // Lanceur
+    game::Launcher launcher({ 0.0f, -1.5f, 0.0f });
 
-	// game loop
-	while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
-	{		
-		InputController::InputsSnapshot snap = inputs.capture();
-		cams.update(snap, GetFrameTime());
+    // Caméra et contrôles
+    CameraManager cams;
+    InputController inputs;
 
-		// drawing
-		BeginDrawing();
+    // Construction du niveau
+    LevelBuilder level;
+    level.buildPillarCube();
 
-		// Setup the back buffer for drawing (clear color and depth buffers)
-		ClearBackground(WHITE);
+    // Prédicteur de trajectoire
+    game::TrajectoryPredictor trajectoryPredictor;
 
-		BeginMode3D(cams.getCamera());
+    DisableCursor();
+    SetTargetFPS(60);
 
-		// draw some text using the default font
-		DrawText("Hello Raylib", 200, 200, 20, BLACK);
-		DrawCube(cube, 2.0f, 2.0f, 2.0f, BLUE);
-		pool.forEach([](GameEntity* obj) {obj->draw();});
+    while (!WindowShouldClose())
+    {
+        float dt = GetFrameTime();
 
-		DrawCubeWires(cube, 2.0f, 2.0f, 2.0f, SKYBLUE);
+        // Récupération des entrées
+        InputController::InputsSnapshot snap = inputs.capture();
 
-		//draw on GameEntity
+        // Mise à jour de la caméra
+        cams.update(snap, dt);
 
-		DrawGrid(10, 1.0f);
+        // Paramètres actuels du tir
+        game::ShotSettings currentShot =
+            launcher.shotSettings();
 
-		EndMode3D();
+        // Récupération des obstacles
+        std::vector<game::ObstacleSnapshot> obstacles =
+            level.getObstacleSnapshots();
 
-		// end the frame and get ready for the next one  (display frame, poll input, etc...)
-		EndDrawing();
-	}
+        // Calcul de la trajectoire fantôme
+        std::vector<Vector3> trajectory =
+            trajectoryPredictor.predictUntilFirstContact(
+                currentShot,
+                obstacles
+            );
 
-	// destroy the window and cleanup the OpenGL context
-	CloseWindow();
+        // Gestion du lanceur
+        std::optional<game::ShotSettings> shot =
+            launcher.aim(snap, dt);
+
+        if (shot.has_value())
+        {
+            if (shot->projectileKind ==
+                game::ProjectileKind::Standard)
+            {
+                Projectile* projectile =
+                    dynamic_cast<Projectile*>(pool.get(standardId));
+
+                if (projectile != nullptr &&
+                    !projectile->isActive())
+                {
+                    projectile->fire(*shot);
+                }
+            }
+            else
+            {
+                Projectile* projectile =
+                    dynamic_cast<Projectile*>(pool.get(heavyId));
+
+                if (projectile != nullptr &&
+                    !projectile->isActive())
+                {
+                    projectile->fire(*shot);
+                }
+            }
+        }
+
+        // Affichage
+        BeginDrawing();
+        ClearBackground(WHITE);
+
+        BeginMode3D(cams.getCamera());
+
+        // Affichage du niveau
+        level.draw();
+
+        // Affichage de la trajectoire fantôme
+        for (const Vector3& point : trajectory)
+        {
+            DrawSphere(point, 0.06f, GOLD);
+        }
+
+        // Mise à jour et affichage des projectiles
+        pool.forEach([dt](GameEntity* obj)
+            {
+                Projectile* projectile =
+                    dynamic_cast<Projectile*>(obj);
+
+                if (projectile != nullptr)
+                {
+                    projectile->update(dt);
+                    projectile->draw();
+                }
+            });
+
+        DrawGrid(10, 1.0f);
+
+        EndMode3D();
+
+        EndDrawing();
+    }
+
+    CloseWindow();
 }

@@ -9,7 +9,7 @@ public:
 
     virtual void configurePhysics() {}
 
-    virtual void registerPhysics(cyclone::World world) = 0;
+    virtual void registerPhysics(cyclone::World& world) = 0;
 
     virtual void unregisterColliders() {}
 
