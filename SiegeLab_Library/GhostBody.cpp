@@ -8,7 +8,7 @@ namespace game {
         m_sphere()
     {
         const ProjectileProfile profile = profileFor(shot.projectileKind);
-        const Vector3 v = shot.initialVelocity();
+        const cyclone::Vector3 v = shot.initialVelocity();
 
         m_body.setMass(profile.mass);
         m_body.setDamping(kLinearDamping, kAngularDamping);
@@ -30,10 +30,10 @@ namespace game {
         m_sphere.calculateInternals();
     }
 
-    Vector3 GhostBody::position() const
+    cyclone::Vector3 GhostBody::position() const
     {
         const cyclone::Vector3 p = m_body.getPosition();
-        return Vector3{ static_cast<float>(p.x),
+        return cyclone::Vector3{ static_cast<float>(p.x),
                         static_cast<float>(p.y),
                         static_cast<float>(p.z) };
     }

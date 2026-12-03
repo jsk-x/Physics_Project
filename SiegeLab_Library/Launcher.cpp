@@ -57,8 +57,8 @@ namespace game {
         const float yawAxis = axis(input, Key::kLeft, Key::kRight);
         const float pitchAxis = axis(input, Key::kUp, Key::kDown);
 
-        _yaw = Clamp(_yaw + yawAxis * kYawRate * dt, kYawMin, kYawMax);
-        _pitch = Clamp(_pitch + pitchAxis * kPitchRate * dt,
+        _yaw = std::clamp(_yaw + yawAxis * kYawRate * dt, kYawMin, kYawMax);
+        _pitch = std::clamp(_pitch + pitchAxis * kPitchRate * dt,
             kPitchMin, kPitchMax);
     }
 
@@ -71,7 +71,7 @@ namespace game {
         const float speedAxis =
             axis(input, Key::kSpeedUp, Key::kSpeedDown);
 
-        _speed = Clamp(_speed + speedAxis * kSpeedRate * dt,
+        _speed = std::clamp(_speed + speedAxis * kSpeedRate * dt,
             kSpeedMin, kSpeedMax);
     }
 

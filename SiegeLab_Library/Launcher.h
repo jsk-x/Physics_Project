@@ -28,12 +28,10 @@ namespace game {
             float dt);
         void updateKind(const InputController::InputsSnapshot& input);
 
-        Vector3 origin_;
         float _yaw = 0.f;
         float _pitch = kPitchMin;
         float _speed = kSpeedMin;
-        LauncherInput launch;
-        Projectile* _proj;
+        bool _spaceWasDown = false;
         ProjectileKind _kind = ProjectileKind::Standard;
     };
 }

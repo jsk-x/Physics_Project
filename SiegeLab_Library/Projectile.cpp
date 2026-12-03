@@ -16,8 +16,8 @@ void Projectile::fire(const game::ShotSettings& settings)
 
 void Projectile::launchBody(const game::ShotSettings& settings)
 {
-    const Vector3 origin = settings.origin;
-    const Vector3 velocity = settings.initialVelocity();
+    const cyclone::Vector3 origin = settings.origin;
+    const cyclone::Vector3 velocity = settings.initialVelocity();
 
     m_body.setPosition(origin.x, origin.y, origin.z);
     m_body.setOrientation(1.0f, 0.0f, 0.0f, 0.0f);
@@ -53,11 +53,10 @@ void Projectile::draw() const
 
 void Projectile::registerPhysics(PhysicsWorld& world)
 {
+    world.registerSphere(m_id, m_body, m_sphere);
 }
 
 void Projectile::reset()
 {
     m_lifetime = 0.0f;
-}
-	world.registerSphere(m_id, m_body, m_sphere);
 }

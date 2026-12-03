@@ -5,7 +5,7 @@ Block::Block(Color fill, Color wire)
 {
 }
 
-void Block::registerPhysics(cyclone::World&)
+void Block::registerPhysics(PhysicsWorld& world)
 {
     m_box.body = &m_body;
     m_body.calculateDerivedData();

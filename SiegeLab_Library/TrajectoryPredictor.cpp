@@ -93,18 +93,18 @@ namespace game {
         int maxSteps) const
     {
         GhostBody ghost(settings);
-        Vector3 start = ghost.position();
+        cyclone::Vector3 start = ghost.position();
 
         const GhostObstacles scene = buildObstacles(obstacles);
 
-        std::vector<Vector3> path;
+        std::vector<cyclone::Vector3> path;
         path.push_back(ghost.position());
 
         for (int step = 0; step < maxSteps; ++step)
         {
             ghost.step(kStep);
 
-            Vector3 current = ghost.position();
+            cyclone::Vector3 current = ghost.position();
 
             path.push_back(ghost.position());
             if (touchesAny(ghost.collider(), scene))

@@ -28,8 +28,6 @@ public:
     void setAcceleration(const cyclone::Vector3& acceleration) { m_body.setAcceleration(acceleration); }
     void getAcceleration(const cyclone::Vector3& acceleration) { m_body.getAcceleration(); }
 
-    virtual void configurePhysics() = 0;
-
     virtual void unregisterColliders() = 0;
 
     void setEntityID(game::EntityId id) { m_id = id; }

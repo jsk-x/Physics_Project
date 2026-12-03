@@ -4,6 +4,7 @@
 #include "GameEntity.h"
 #include "ShotSettings.h"
 #include "PhysicsWorld.h"
+#include "raylib.h"
 
 namespace game {
 	struct Color {
@@ -17,15 +18,10 @@ public:
     void update(float dt);
     void fire(const game::ShotSettings& settings);
     void draw() const override;
-    void registerPhysics(cyclone::World& world) override;
     void reset();
 
     bool isActive() const { return m_lifetime > 0.0f; }
-	
-	Projectile();
 	void init();
-	void fire(game::ShotSettings settings);
-	void draw() override;
 	void registerPhysics(PhysicsWorld& world) override;
 
 protected:

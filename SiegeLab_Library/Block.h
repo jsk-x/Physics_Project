@@ -7,7 +7,7 @@
 class Block : public GameEntity
 {
 public:
-    void registerPhysics(cyclone::World& world) override;
+    void registerPhysics(PhysicsWorld& world) override;
     void draw() const override;
     void configurePhysics() override = 0;
 

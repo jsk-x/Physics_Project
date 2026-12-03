@@ -12,7 +12,7 @@ namespace game {
         GhostBody& operator=(const GhostBody&) = delete;
 
         void step(float dt);
-        Vector3 position() const;
+        cyclone::Vector3 position() const;
         const cyclone::CollisionSphere& collider() const { return m_sphere; }
 
     private:
