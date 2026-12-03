@@ -56,9 +56,13 @@ namespace game {
             }
         }
 
+        ~ObjectPool() {
+            clear();
+        }
+
     private:
         struct Slot {
-            T* value;
+            T* value = nullptr;
             unsigned int generation = 0;
             bool alive = false;
         };
@@ -72,6 +76,7 @@ namespace game {
         }
 
         void reset(Slot& slot) {
+            delete slot.value;
             slot.value = nullptr;
             slot.alive = false;
             ++slot.generation;

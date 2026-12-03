@@ -1,17 +1,9 @@
 #pragma once
 #include <optional>
-#include "Projectile.h"
 #include "InputController.h"
 #include "ShotSettings.h"
 
-
 namespace game {
-
-    struct LauncherInput {
-        float yaw = 0.f;
-        float pitch = 0.f;
-        float speed = 0.f;
-    };
 
     class Launcher {
     public:
@@ -21,11 +13,22 @@ namespace game {
 
         explicit Launcher(cyclone::Vector3 origin);
 
-        void aim(InputController::InputsSnapshot& input, float dt);
+        std::optional<ShotSettings> aim(
+            const InputController::InputsSnapshot& input,
+            float dt);
         ShotSettings shotSettings() const;
 
     private:
         cyclone::Vector3 origin_;
+        void updateAngles(
+            const InputController::InputsSnapshot& input,
+            float dt);
+        void updateSpeed(
+            const InputController::InputsSnapshot& input,
+            float dt);
+        void updateKind(const InputController::InputsSnapshot& input);
+
+        Vector3 origin_;
         float _yaw = 0.f;
         float _pitch = kPitchMin;
         float _speed = kSpeedMin;

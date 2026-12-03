@@ -13,6 +13,14 @@ namespace game {
 class Projectile : public GameEntity
 {
 public:
+    Projectile();
+    void update(float dt);
+    void fire(const game::ShotSettings& settings);
+    void draw() const override;
+    void registerPhysics(cyclone::World& world) override;
+    void reset();
+
+    bool isActive() const { return m_lifetime > 0.0f; }
 	
 	Projectile();
 	void init();
@@ -21,8 +29,11 @@ public:
 	void registerPhysics(PhysicsWorld& world) override;
 
 protected:
+    cyclone::CollisionSphere m_sphere;
+    Color color = RED;
 
-	cyclone::CollisionSphere m_sphere;
-	game::Color color;
+private:
+    void launchBody(const game::ShotSettings& settings);
+
+    float m_lifetime = 0.0f;
 };
-

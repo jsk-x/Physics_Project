@@ -1,0 +1,19 @@
+#pragma once
+#include <vector>
+#include "ShotSettings.h"
+#include "ObstacleSnapshot.h"
+
+namespace game {
+
+    class TrajectoryPredictor {
+    public:
+        static constexpr float kStep = 1.f / 60.f;
+        static constexpr int kMaxSteps = 600;
+
+        std::vector<Vector3> predictUntilFirstContact(
+            const ShotSettings& settings,
+            const std::vector<ObstacleSnapshot>& obstacles,
+            int maxSteps = kMaxSteps) const;
+    };
+
+}

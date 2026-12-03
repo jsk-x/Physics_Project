@@ -1,4 +1,5 @@
 #include "HeavyProjectile.h"
+#include "ProjectileProfile.h"
 
 HeavyProjectile::HeavyProjectile()
 {
@@ -7,10 +8,11 @@ HeavyProjectile::HeavyProjectile()
 
 void HeavyProjectile::configurePhysics()
 {
-	m_body.setMass(2);
-	m_sphere.radius = 0.36;
-}
+	const game::ProjectileProfile profile =
+		game::profileFor(game::ProjectileKind::Heavy);
 
-void HeavyProjectile::unregisterColliders()
-{
+	m_body.setMass(profile.mass);
+	m_body.setDamping(game::kLinearDamping, game::kAngularDamping);
+	m_body.setAcceleration(0, -game::kGravity, 0);
+	m_sphere.radius = profile.radius;
 }

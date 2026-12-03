@@ -8,6 +8,20 @@ namespace game {
         constexpr float kYawRate = 30.f;
         constexpr float kPitchRate = 30.f;
         constexpr float kSpeedRate = 6.f;
+
+        bool isDown(const InputController::InputsSnapshot& input,
+            InputController::InputKey key)
+        {
+            return input.keys[static_cast<int>(key)];
+        }
+
+        float axis(const InputController::InputsSnapshot& input,
+            InputController::InputKey positive,
+            InputController::InputKey negative)
+        {
+            return static_cast<float>(isDown(input, positive))
+                - static_cast<float>(isDown(input, negative));
+        }
     }
 
     Launcher::Launcher(cyclone::Vector3 origin)
@@ -15,20 +29,62 @@ namespace game {
     {
     }
 
-    void Launcher::aim(InputController::InputsSnapshot& input, float dt)
+    std::optional<ShotSettings> Launcher::aim(
+        const InputController::InputsSnapshot& input,
+        float dt)
     {
-        if (input.keys[0])
-            launch.yaw = std::clamp(launch.yaw + kYawRate * dt, kYawMin, kYawMax);
-        if (input.keys[1])
-            launch.yaw = std::clamp(launch.yaw - kYawRate * dt, kYawMin, kYawMax);
-        if(input.keys[2]) launch.pitch = std::clamp(launch.pitch - kPitchRate * dt, kPitchMin, kPitchMax);
-        if (input.keys[3]) launch.pitch = std::clamp(launch.pitch + kPitchRate * dt, kPitchMin, kPitchMax);
-        _speed = std::clamp(_speed + 1 * kSpeedRate * dt, kSpeedMin, kSpeedMax);
+        updateAngles(input, dt);
+        updateSpeed(input, dt);
+        updateKind(input);
 
-        if (input.keys[6]) _kind = ProjectileKind::Standard;
-        if (input.keys[7]) _kind = ProjectileKind::Heavy;
+        const bool spaceDown =
+            isDown(input, InputController::InputKey::kSpace);
+        const bool justPressed = spaceDown && !_spaceWasDown;
+        _spaceWasDown = spaceDown;
 
-        if (input.keys[9]) _proj->fire(shotSettings());
+        if (justPressed)
+            return shotSettings();
+
+        return std::nullopt;
+    }
+
+    void Launcher::updateAngles(
+        const InputController::InputsSnapshot& input,
+        float dt)
+    {
+        using Key = InputController::InputKey;
+
+        const float yawAxis = axis(input, Key::kLeft, Key::kRight);
+        const float pitchAxis = axis(input, Key::kUp, Key::kDown);
+
+        _yaw = Clamp(_yaw + yawAxis * kYawRate * dt, kYawMin, kYawMax);
+        _pitch = Clamp(_pitch + pitchAxis * kPitchRate * dt,
+            kPitchMin, kPitchMax);
+    }
+
+    void Launcher::updateSpeed(
+        const InputController::InputsSnapshot& input,
+        float dt)
+    {
+        using Key = InputController::InputKey;
+
+        const float speedAxis =
+            axis(input, Key::kSpeedUp, Key::kSpeedDown);
+
+        _speed = Clamp(_speed + speedAxis * kSpeedRate * dt,
+            kSpeedMin, kSpeedMax);
+    }
+
+    void Launcher::updateKind(
+        const InputController::InputsSnapshot& input)
+    {
+        using Key = InputController::InputKey;
+
+        if (isDown(input, Key::kSelectStandard))
+            _kind = ProjectileKind::Standard;
+
+        if (isDown(input, Key::kSelectHeavy))
+            _kind = ProjectileKind::Heavy;
     }
 
     ShotSettings Launcher::shotSettings() const
