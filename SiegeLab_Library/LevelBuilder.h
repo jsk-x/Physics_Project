@@ -12,7 +12,7 @@ public:
     void buildPillarCube();
     void draw();
 
-    std::vector<game::ObstacleSnapshot> getObstacleSnapshots();
+    std::vector<game::ObstacleSnapshot> getObstacleSnapshots() const;
 
 private:
     PillarBlock m_pillar;

@@ -1,5 +1,23 @@
 #include "LevelBuilder.h"
 
+namespace {
+
+    Vector3 toRaylib(const cyclone::Vector3& v)
+    {
+        return Vector3{ static_cast<float>(v.x),
+            static_cast<float>(v.y), static_cast<float>(v.z) };
+    }
+
+    game::ObstacleSnapshot makeSnapshot(const Block& block)
+    {
+        game::ObstacleSnapshot snapshot;
+        snapshot.position = toRaylib(block.getBody().getPosition());
+        snapshot.halfSize = toRaylib(block.getBox().halfSize);
+        return snapshot;
+    }
+
+}
+
 void LevelBuilder::buildPillarCube()
 {
     m_pillar.configurePhysics();
@@ -12,54 +30,11 @@ void LevelBuilder::draw()
     m_cube.draw();
 }
 
-std::vector<game::ObstacleSnapshot> LevelBuilder::getObstacleSnapshots()
+std::vector<game::ObstacleSnapshot>
+LevelBuilder::getObstacleSnapshots() const
 {
-    std::vector<game::ObstacleSnapshot> obstacles;
-
-    // Sol
     game::ObstacleSnapshot ground;
     ground.isGround = true;
-    ground.position = Vector3{ 0.0f, 0.0f, 0.0f };
 
-    obstacles.push_back(ground);
-
-    // Pilier
-    game::ObstacleSnapshot pillar;
-
-    cyclone::Vector3 pillarPosition = m_pillar.getBody().getPosition();
-
-    pillar.position = Vector3{
-        static_cast<float>(pillarPosition.x),
-        static_cast<float>(pillarPosition.y),
-        static_cast<float>(pillarPosition.z)
-    };
-
-    pillar.halfSize = Vector3{
-        static_cast<float> (m_pillar.getBox().halfSize.x),
-        static_cast<float> (m_pillar.getBox().halfSize.y),
-        static_cast<float> (m_pillar.getBox().halfSize.z)
-    };
-
-    obstacles.push_back(pillar);
-
-    // Cube
-    game::ObstacleSnapshot cube;
-
-    cyclone::Vector3 cubePosition = m_cube.getBody().getPosition();
-
-    cube.position = Vector3{
-        static_cast<float>(cubePosition.x),
-        static_cast<float>(cubePosition.y),
-        static_cast<float>(cubePosition.z)
-    };
-
-    cube.halfSize = Vector3{
-        static_cast<float> (m_cube.getBox().halfSize.x),
-        static_cast<float> (m_cube.getBox().halfSize.y),
-        static_cast<float> (m_cube.getBox().halfSize.z)
-    };
-
-    obstacles.push_back(cube);
-
-    return obstacles;
+    return { ground, makeSnapshot(m_pillar), makeSnapshot(m_cube) };
 }

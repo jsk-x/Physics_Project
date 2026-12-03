@@ -8,5 +8,5 @@ public:
     float breakThreshold;
 
     void configurePhysics() override;
-    void draw() override;
+    void draw() const override;
 };

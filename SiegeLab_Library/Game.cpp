@@ -1,4 +1,3 @@
-
 #include "pch.h"
 #include "framework.h"
 
@@ -7,7 +6,6 @@
 #include "CameraManager.h"
 #include "ObjPool.h"
 #include "Launcher.h"
-#include "GameEntity.h"
 #include "Projectile.h"
 #include "StandardProjectile.h"
 #include "HeavyProjectile.h"
@@ -30,16 +28,16 @@ void Game::Run()
     InitWindow(width, height, "Hello Raylib");
 
     // Pool de deux projectiles
-    game::ObjectPool<GameEntity, 2> pool;
+    game::ObjectPool<Projectile, 2> pool;
 
-    game::EntityId standardId =
+    const game::EntityId standardId =
         pool.create<StandardProjectile>();
 
-    game::EntityId heavyId =
+    const game::EntityId heavyId =
         pool.create<HeavyProjectile>();
 
     // Lanceur
-    game::Launcher launcher({ 0.0f, -1.5f, 0.0f });
+    game::Launcher launcher({ 0.0f, 1.5f, 0.0f });
 
     // Caméra et contrôles
     CameraManager cams;
@@ -57,7 +55,7 @@ void Game::Run()
 
     while (!WindowShouldClose())
     {
-        float dt = GetFrameTime();
+        const float dt = GetFrameTime();
 
         // Récupération des entrées
         InputController::InputsSnapshot snap = inputs.capture();
@@ -66,48 +64,36 @@ void Game::Run()
         cams.update(snap, dt);
 
         // Paramètres actuels du tir
-        game::ShotSettings currentShot =
+        const game::ShotSettings currentShot =
             launcher.shotSettings();
 
         // Récupération des obstacles
-        std::vector<game::ObstacleSnapshot> obstacles =
+        const std::vector<game::ObstacleSnapshot> obstacles =
             level.getObstacleSnapshots();
 
         // Calcul de la trajectoire fantôme
-        std::vector<Vector3> trajectory =
+        const std::vector<Vector3> trajectory =
             trajectoryPredictor.predictUntilFirstContact(
                 currentShot,
                 obstacles
             );
 
         // Gestion du lanceur
-        std::optional<game::ShotSettings> shot =
+        const std::optional<game::ShotSettings> shot =
             launcher.aim(snap, dt);
 
         if (shot.has_value())
         {
-            if (shot->projectileKind ==
-                game::ProjectileKind::Standard)
-            {
-                Projectile* projectile =
-                    dynamic_cast<Projectile*>(pool.get(standardId));
+            const game::EntityId id =
+                shot->projectileKind == game::ProjectileKind::Standard
+                ? standardId
+                : heavyId;
 
-                if (projectile != nullptr &&
-                    !projectile->isActive())
-                {
-                    projectile->fire(*shot);
-                }
-            }
-            else
-            {
-                Projectile* projectile =
-                    dynamic_cast<Projectile*>(pool.get(heavyId));
+            Projectile* projectile = pool.get(id);
 
-                if (projectile != nullptr &&
-                    !projectile->isActive())
-                {
-                    projectile->fire(*shot);
-                }
+            if (projectile != nullptr && !projectile->isActive())
+            {
+                projectile->fire(*shot);
             }
         }
 
@@ -127,16 +113,10 @@ void Game::Run()
         }
 
         // Mise à jour et affichage des projectiles
-        pool.forEach([dt](GameEntity* obj)
+        pool.forEach([dt](Projectile* projectile)
             {
-                Projectile* projectile =
-                    dynamic_cast<Projectile*>(obj);
-
-                if (projectile != nullptr)
-                {
-                    projectile->update(dt);
-                    projectile->draw();
-                }
+                projectile->update(dt);
+                projectile->draw();
             });
 
         DrawGrid(10, 1.0f);

@@ -67,7 +67,7 @@ namespace game {
 
     private:
         struct Slot {
-            T* value;
+            T* value = nullptr;
             unsigned int generation = 0;
             bool alive = false;
         };

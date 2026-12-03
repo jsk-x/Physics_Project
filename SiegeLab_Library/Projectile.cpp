@@ -1,73 +1,57 @@
-
 #include "Projectile.h"
-#include "ProjectileProfile.h"
 
 Projectile::Projectile()
 {
     m_sphere.body = &m_body;
-    color = RED;
 }
 
-void Projectile::fire(game::ShotSettings settings)
+void Projectile::fire(const game::ShotSettings& settings)
 {
     configurePhysics();
+    launchBody(settings);
+    m_sphere.calculateInternals();
+    m_lifetime = 5.0f;
+}
 
-    m_body.setPosition(
-        settings.origin.x,
-        settings.origin.y,
-        settings.origin.z
-    );
+void Projectile::launchBody(const game::ShotSettings& settings)
+{
+    const Vector3 origin = settings.origin;
+    const Vector3 velocity = settings.initialVelocity();
 
-    Vector3 velocity = settings.initialVelocity();
-
-    m_body.setVelocity(
-        velocity.x,
-        velocity.y,
-        velocity.z
-    );
-
+    m_body.setPosition(origin.x, origin.y, origin.z);
+    m_body.setOrientation(1.0f, 0.0f, 0.0f, 0.0f);
+    m_body.setVelocity(velocity.x, velocity.y, velocity.z);
     m_body.setRotation(0.0f, 0.0f, 0.0f);
+    m_body.clearAccumulators();
+    m_body.setCanSleep(false);
     m_body.setAwake(true);
     m_body.calculateDerivedData();
-
-    m_sphere.body = &m_body;
-    m_sphere.calculateInternals();
-
-    m_lifetime = 5.0f;
 }
 
 void Projectile::update(float dt)
 {
-    if (m_lifetime <= 0.0f)
+    if (!isActive())
         return;
 
     m_body.integrate(dt);
-    m_body.calculateDerivedData();
-
     m_sphere.calculateInternals();
-
     m_lifetime -= dt;
 }
 
-void Projectile::draw()
+void Projectile::draw() const
 {
-    if (m_lifetime <= 0.0f)
+    if (!isActive())
         return;
 
-    cyclone::Vector3 cyclonePosition = m_body.getPosition();
+    const cyclone::Vector3 p = m_body.getPosition();
+    const Vector3 position{ static_cast<float>(p.x),
+        static_cast<float>(p.y), static_cast<float>(p.z) };
 
-    Vector3 position(
-        cyclonePosition.x,
-        cyclonePosition.y,
-        cyclonePosition.z
-    );
-
-    DrawSphere(position, m_sphere.radius, color);
+    DrawSphere(position, static_cast<float>(m_sphere.radius), color);
 }
 
-void Projectile::registerPhysics(cyclone::World& world)
+void Projectile::registerPhysics(cyclone::World&)
 {
-    (void)world;
 }
 
 void Projectile::reset()

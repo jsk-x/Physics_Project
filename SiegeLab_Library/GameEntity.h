@@ -5,7 +5,7 @@ class GameEntity {
 public:
     virtual ~GameEntity() = default;
 
-    virtual void draw() = 0;
+    virtual void draw() const = 0;
 
     virtual void configurePhysics() {}
 

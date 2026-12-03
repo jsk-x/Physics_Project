@@ -1,4 +1,3 @@
-
 #include "Launcher.h"
 
 namespace game {
@@ -11,7 +10,15 @@ namespace game {
         bool isDown(const InputController::InputsSnapshot& input,
             InputController::InputKey key)
         {
-            return input.keys[static_cast<unsigned>(key)];
+            return input.keys[static_cast<int>(key)];
+        }
+
+        float axis(const InputController::InputsSnapshot& input,
+            InputController::InputKey positive,
+            InputController::InputKey negative)
+        {
+            return static_cast<float>(isDown(input, positive))
+                - static_cast<float>(isDown(input, negative));
         }
     }
 
@@ -21,53 +28,68 @@ namespace game {
     }
 
     std::optional<ShotSettings> Launcher::aim(
-        InputController::InputsSnapshot& input,
+        const InputController::InputsSnapshot& input,
+        float dt)
+    {
+        updateAngles(input, dt);
+        updateSpeed(input, dt);
+        updateKind(input);
+
+        const bool spaceDown =
+            isDown(input, InputController::InputKey::kSpace);
+        const bool justPressed = spaceDown && !_spaceWasDown;
+        _spaceWasDown = spaceDown;
+
+        if (justPressed)
+            return shotSettings();
+
+        return std::nullopt;
+    }
+
+    void Launcher::updateAngles(
+        const InputController::InputsSnapshot& input,
         float dt)
     {
         using Key = InputController::InputKey;
 
-        if (isDown(input, Key::kRight))
-            _yaw = Clamp(_yaw - kYawRate * dt, kYawMin, kYawMax);
+        const float yawAxis = axis(input, Key::kLeft, Key::kRight);
+        const float pitchAxis = axis(input, Key::kUp, Key::kDown);
 
-        if (isDown(input, Key::kLeft))
-            _yaw = Clamp(_yaw + kYawRate * dt, kYawMin, kYawMax);
+        _yaw = Clamp(_yaw + yawAxis * kYawRate * dt, kYawMin, kYawMax);
+        _pitch = Clamp(_pitch + pitchAxis * kPitchRate * dt,
+            kPitchMin, kPitchMax);
+    }
 
-        if (isDown(input, Key::kUp))
-            _pitch = Clamp(_pitch + kPitchRate * dt, kPitchMin, kPitchMax);
+    void Launcher::updateSpeed(
+        const InputController::InputsSnapshot& input,
+        float dt)
+    {
+        using Key = InputController::InputKey;
 
-        if (isDown(input, Key::kDown))
-            _pitch = Clamp(_pitch - kPitchRate * dt, kPitchMin, kPitchMax);
+        const float speedAxis =
+            axis(input, Key::kSpeedUp, Key::kSpeedDown);
 
-        if (isDown(input, Key::kSpeedUp))
-            _speed = Clamp(_speed + kSpeedRate * dt, kSpeedMin, kSpeedMax);
+        _speed = Clamp(_speed + speedAxis * kSpeedRate * dt,
+            kSpeedMin, kSpeedMax);
+    }
 
-        if (isDown(input, Key::kSpeedDown))
-            _speed = Clamp(_speed - kSpeedRate * dt, kSpeedMin, kSpeedMax);
+    void Launcher::updateKind(
+        const InputController::InputsSnapshot& input)
+    {
+        using Key = InputController::InputKey;
 
         if (isDown(input, Key::kSelectStandard))
             _kind = ProjectileKind::Standard;
 
         if (isDown(input, Key::kSelectHeavy))
             _kind = ProjectileKind::Heavy;
-
-        const bool spaceDown = isDown(input, Key::kSpace);
-
-        if (spaceDown && !_spaceWasDown)
-        {
-            _spaceWasDown = true;
-            return shotSettings();
-        }
-
-        _spaceWasDown = spaceDown;
-
-        return std::nullopt;
     }
 
     ShotSettings Launcher::shotSettings() const
     {
         const Matrix rotation = MatrixMultiply(
-            MatrixRotateZ(-_pitch * DEG2RAD),
-            MatrixRotateY(-_yaw * DEG2RAD));
+            MatrixRotateZ(_pitch * DEG2RAD),
+            MatrixRotateY(_yaw * DEG2RAD));
 
         const Vector3 direction = Vector3Normalize(
             Vector3Transform(Vector3{ 1.f, 0.f, 0.f }, rotation));

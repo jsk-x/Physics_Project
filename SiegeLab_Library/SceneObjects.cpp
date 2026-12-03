@@ -31,7 +31,6 @@ namespace game {
         m_pool.forEach([](GameEntity* entity)
             {
                 entity->unregisterColliders();
-                delete entity;
             });
         m_pool.clear();
     }
@@ -46,7 +45,6 @@ namespace game {
 
             entity->unregisterColliders();
             m_pool.destroy(id);
-            delete entity;
         }
         m_toRemove.clear();
     }

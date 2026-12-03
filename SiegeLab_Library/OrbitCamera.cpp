@@ -13,7 +13,7 @@ void OrbitCamera::update(InputController::InputsSnapshot& input, cyclone::real& 
 
 	if (input.isMouseButtonDown)
 	{
-		camObjects.yaw += input.mouseDelta.x * camObjects.rotationSpeed;
+		camObjects.yaw -= input.mouseDelta.x * camObjects.rotationSpeed;
 		camObjects.pitch += input.mouseDelta.y * camObjects.rotationSpeed;
 
 		//std::cout << camObjects.yaw << ", " << camObjects.pitch << std::endl;
@@ -28,8 +28,8 @@ void OrbitCamera::update(InputController::InputsSnapshot& input, cyclone::real& 
 
 	Vector3 pos = { 0, 0, camObjects.dist };
 
-	Matrix pitchMat = MatrixRotateX(camObjects.pitch * dt);
-	Matrix yawMat = MatrixRotateY(camObjects.yaw * dt);
+	Matrix pitchMat = MatrixRotateX(-camObjects.pitch * DEG2RAD);
+	Matrix yawMat = MatrixRotateY(camObjects.yaw * DEG2RAD);
 	Matrix mat = MatrixMultiply(pitchMat, yawMat);
 
 	pos = Vector3Transform(pos, mat);
@@ -41,7 +41,7 @@ Camera3D OrbitCamera::getCamera()
 	Camera3D cam = { 0 };
 	cam.position = m_position; // Camera position
 	cam.target = m_target;      // Camera looking at point
-	cam.up = { 0.0f, -1.0f, 0.0f };          // Camera up vector (rotation towards target)
+	cam.up = { 0.0f, 1.0f, 0.0f };      // Camera up vector (rotation towards target)
 	cam.fovy = 45.0f;                                // Camera field-of-view Y
 	cam.projection = CAMERA_PERSPECTIVE;
 	return cam;

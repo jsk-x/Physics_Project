@@ -13,6 +13,6 @@ void StandardProjectile::configurePhysics()
 
 	m_body.setMass(profile.mass);
 	m_body.setDamping(game::kLinearDamping, game::kAngularDamping);
-	m_body.setAcceleration(0, game::kGravity, 0);
+	m_body.setAcceleration(0, -game::kGravity, 0);
 	m_sphere.radius = profile.radius;
 }

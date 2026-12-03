@@ -11,7 +11,7 @@ public:
 		cyclone::real rotationSpeed = 0.25;
 		cyclone::real yaw = 45;
 		cyclone::real pitch = 45;
-		cyclone::real dist;
+		cyclone::real dist = 10;
 
 		void clear()
 		{

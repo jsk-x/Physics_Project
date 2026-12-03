@@ -3,14 +3,7 @@
 #include "InputController.h"
 #include "ShotSettings.h"
 
-
 namespace game {
-
-    struct LauncherInput {
-        float yaw = 0.f;
-        float pitch = 0.f;
-        float speed = 0.f;
-    };
 
     class Launcher {
     public:
@@ -21,16 +14,23 @@ namespace game {
         explicit Launcher(Vector3 origin);
 
         std::optional<ShotSettings> aim(
-            InputController::InputsSnapshot& input,
+            const InputController::InputsSnapshot& input,
             float dt);
         ShotSettings shotSettings() const;
 
     private:
+        void updateAngles(
+            const InputController::InputsSnapshot& input,
+            float dt);
+        void updateSpeed(
+            const InputController::InputsSnapshot& input,
+            float dt);
+        void updateKind(const InputController::InputsSnapshot& input);
+
         Vector3 origin_;
         float _yaw = 0.f;
         float _pitch = kPitchMin;
         float _speed = kSpeedMin;
-        LauncherInput launch;
         bool _spaceWasDown = false;
         ProjectileKind _kind = ProjectileKind::Standard;
     };
