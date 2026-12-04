@@ -10,6 +10,7 @@ public:
     void registerPhysics(PhysicsWorld& world) override;
     void draw() const override;
     void configurePhysics() override = 0;
+    void unregisterColliders() override;
 
     cyclone::RigidBody& getBody() { return m_body; }
     cyclone::CollisionBox& getBox() { return m_box; }

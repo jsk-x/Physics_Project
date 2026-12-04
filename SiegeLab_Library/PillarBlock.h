@@ -6,4 +6,5 @@ class PillarBlock : public Block
 public:
     PillarBlock();
     void configurePhysics() override;
+    void unregisterColliders() override;
 };

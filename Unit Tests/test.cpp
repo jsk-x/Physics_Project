@@ -6,6 +6,7 @@
 #include <InputController.h>
 #include <Launcher.h>
 #include <PhysicsWorld.h>
+#include <TrajectoryPredictor.h>
 
 namespace {
 	struct Object {
@@ -62,11 +63,25 @@ TEST(GP_T3, C01) {
 namespace {
 
     void aimFor(game::Launcher& launcher, float yaw, float pitch, float speed, float seconds) {
-        game::LauncherInput in;
         InputController::InputsSnapshot input;
-        in.yaw = yaw;
-        in.pitch = pitch;
-        in.speed = speed;
+        for (bool& key : input.keys)
+            key = false;
+
+        if (yaw > 0.f)
+            input.keys[(unsigned)InputController::InputKey::kLeft] = true;
+        else if (yaw < 0.f)
+            input.keys[(unsigned)InputController::InputKey::kRight] = true;
+
+        if (pitch > 0.f)
+            input.keys[(unsigned)InputController::InputKey::kUp] = true;
+        else if (pitch < 0.f)
+            input.keys[(unsigned)InputController::InputKey::kDown] = true;
+
+        if (speed > 0.f)
+            input.keys[(unsigned)InputController::InputKey::kSpeedUp] = true;
+        else if (speed < 0.f)
+            input.keys[(unsigned)InputController::InputKey::kSpeedDown] = true;
+
         float dt = seconds;
         launcher.aim(input, dt);
     }
@@ -212,10 +227,19 @@ TEST(PW_T1, PW06) {
 TEST(TrajectoryPredictor, T02_StopsOnPillar)
 {
     const game::TrajectoryPredictor predictor;
+    game::ShotSettings shot;
+    shot.origin = { 0.f, 2.f, 0.f };
+    shot.direction = { 1.f, 0.f, 0.f };
+    shot.speed = 15.f;
 
-    const std::vector<Vector3> path = predictor.predictUntilFirstContact(
-        tests::makeShot(Vector3{ 0.f, 2.f, 0.f }, 5.f, 15.f),
-        tests::makeObstacles());
+    std::vector<game::ObstacleSnapshot> obstacles;
+    game::ObstacleSnapshot pillar;
+    pillar.position = { 10.f, 2.f, 0.f };
+    pillar.halfSize = { 1.f, 2.f, 1.f };
+    obstacles.push_back(pillar);
+
+    const std::vector<cyclone::Vector3> path = predictor.predictUntilFirstContact(
+        shot, obstacles);
 
     EXPECT_GT(path.back().x, 8.6f);
     EXPECT_LT(path.back().x, 9.f);

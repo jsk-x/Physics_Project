@@ -16,3 +16,8 @@ void StandardProjectile::configurePhysics()
 	m_body.setAcceleration(0, -game::kGravity, 0);
 	m_sphere.radius = profile.radius;
 }
+
+void StandardProjectile::unregisterColliders()
+{
+	Projectile::unregisterColliders();
+}

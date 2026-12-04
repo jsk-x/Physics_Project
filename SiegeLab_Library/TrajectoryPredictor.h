@@ -10,8 +10,8 @@ namespace game {
         static constexpr float kStep = 1.f / 60.f;
         static constexpr int kMaxSteps = 600;
 
-        std::vector<Vector3> predictUntilFirstContact(
-            const ShotSettings& settings,
+        std::vector<cyclone::Vector3> predictUntilFirstContact(
+            ShotSettings& settings,
             const std::vector<ObstacleSnapshot>& obstacles,
             int maxSteps = kMaxSteps) const;
     };

@@ -6,7 +6,7 @@ Projectile::Projectile()
     m_sphere.body = &m_body;
 }
 
-void Projectile::fire(const game::ShotSettings& settings)
+void Projectile::fire(game::ShotSettings& settings)
 {
     configurePhysics();
     launchBody(settings);
@@ -14,7 +14,7 @@ void Projectile::fire(const game::ShotSettings& settings)
     m_lifetime = 5.0f;
 }
 
-void Projectile::launchBody(const game::ShotSettings& settings)
+void Projectile::launchBody(game::ShotSettings& settings)
 {
     const cyclone::Vector3 origin = settings.origin;
     const cyclone::Vector3 velocity = settings.initialVelocity();
@@ -53,7 +53,14 @@ void Projectile::draw() const
 
 void Projectile::registerPhysics(PhysicsWorld& world)
 {
+    m_world = &world;
     world.registerSphere(m_id, m_body, m_sphere);
+}
+
+void Projectile::unregisterColliders()
+{
+    if (m_world != nullptr)
+        m_world->unregisterObject(m_id);
 }
 
 void Projectile::reset()

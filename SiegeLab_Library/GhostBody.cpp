@@ -3,7 +3,7 @@
 
 namespace game {
 
-    GhostBody::GhostBody(const ShotSettings& shot)
+    GhostBody::GhostBody(ShotSettings& shot)
         : m_body(),
         m_sphere()
     {

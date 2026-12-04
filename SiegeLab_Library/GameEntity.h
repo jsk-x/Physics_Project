@@ -36,4 +36,6 @@ protected:
 
     cyclone::RigidBody m_body;
     game::EntityId m_id;
+
+    PhysicsWorld* m_world = nullptr;
 };

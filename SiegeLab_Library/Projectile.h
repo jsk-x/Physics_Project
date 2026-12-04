@@ -16,7 +16,7 @@ class Projectile : public GameEntity
 public:
     Projectile();
     void update(float dt);
-    void fire(const game::ShotSettings& settings);
+    void fire(game::ShotSettings& settings);
     void draw() const override;
     void reset();
 
@@ -24,12 +24,14 @@ public:
 	void init();
 	void registerPhysics(PhysicsWorld& world) override;
 
+    void unregisterColliders() override;
+
 protected:
     cyclone::CollisionSphere m_sphere;
     Color color = RED;
 
 private:
-    void launchBody(const game::ShotSettings& settings);
+    void launchBody(game::ShotSettings& settings);
 
     float m_lifetime = 0.0f;
 };

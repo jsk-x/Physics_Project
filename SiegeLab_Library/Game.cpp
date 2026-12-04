@@ -64,7 +64,7 @@ void Game::Run()
         cams.update(snap, dt);
 
         // Paramètres actuels du tir
-        const game::ShotSettings currentShot =
+        game::ShotSettings currentShot =
             launcher.shotSettings();
 
         // Récupération des obstacles
@@ -72,14 +72,14 @@ void Game::Run()
             level.getObstacleSnapshots();
 
         // Calcul de la trajectoire fantôme
-        const std::vector<Vector3> trajectory =
+        const std::vector<cyclone::Vector3> trajectory =
             trajectoryPredictor.predictUntilFirstContact(
                 currentShot,
                 obstacles
             );
 
         // Gestion du lanceur
-        const std::optional<game::ShotSettings> shot =
+        std::optional<game::ShotSettings> shot =
             launcher.aim(snap, dt);
 
         if (shot.has_value())
@@ -107,9 +107,9 @@ void Game::Run()
         level.draw();
 
         // Affichage de la trajectoire fantôme
-        for (const Vector3& point : trajectory)
+        for (const cyclone::Vector3& point : trajectory)
         {
-            DrawSphere(point, 0.06f, GOLD);
+            DrawSphere({(float)point.x, (float)point.y, (float)point.z}, 0.06f, GOLD);
         }
 
         // Mise à jour et affichage des projectiles

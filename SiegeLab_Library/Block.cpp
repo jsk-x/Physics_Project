@@ -7,6 +7,8 @@ Block::Block(Color fill, Color wire)
 
 void Block::registerPhysics(PhysicsWorld& world)
 {
+    m_world = &world;
+    world.registerBox(m_id, m_body, m_box);
     m_box.body = &m_body;
     m_body.calculateDerivedData();
     m_box.calculateInternals();
@@ -58,4 +60,10 @@ void Block::draw() const
 
     DrawCube(position, width, height, length, m_fill);
     DrawCubeWires(position, width, height, length, m_wire);
+}
+
+void Block::unregisterColliders()
+{
+    if (m_world != nullptr)
+        m_world->unregisterObject(m_id);
 }

@@ -7,4 +7,5 @@ public:
 
 	StandardProjectile();
 	void configurePhysics() override;
+	void unregisterColliders() override;
 };

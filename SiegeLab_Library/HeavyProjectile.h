@@ -7,8 +7,6 @@ public:
 
 	HeavyProjectile();
 	void configurePhysics() override;
-
-	// Hérité via Projectile
 	void unregisterColliders() override;
 };
 

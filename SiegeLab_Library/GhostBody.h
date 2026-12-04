@@ -6,7 +6,7 @@ namespace game {
 
     class GhostBody {
     public:
-        explicit GhostBody(const ShotSettings& shot);
+        explicit GhostBody(ShotSettings& shot);
 
         GhostBody(const GhostBody&) = delete;
         GhostBody& operator=(const GhostBody&) = delete;

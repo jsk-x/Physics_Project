@@ -3,7 +3,7 @@
 
 HeavyProjectile::HeavyProjectile()
 {
-	//color = BLACK;
+	color = BLACK;
 }
 
 void HeavyProjectile::configurePhysics()
@@ -15,4 +15,9 @@ void HeavyProjectile::configurePhysics()
 	m_body.setDamping(game::kLinearDamping, game::kAngularDamping);
 	m_body.setAcceleration(0, -game::kGravity, 0);
 	m_sphere.radius = profile.radius;
+}
+
+void HeavyProjectile::unregisterColliders()
+{
+	Projectile::unregisterColliders();
 }

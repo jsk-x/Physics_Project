@@ -6,4 +6,5 @@ class CubeBlock : public Block
 public:
     CubeBlock();
     void configurePhysics() override;
+    void unregisterColliders() override;
 };

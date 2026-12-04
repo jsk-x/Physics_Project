@@ -87,8 +87,8 @@ namespace game {
 
     }
 
-    std::vector<Vector3> TrajectoryPredictor::predictUntilFirstContact(
-        const ShotSettings& settings,
+    std::vector<cyclone::Vector3> TrajectoryPredictor::predictUntilFirstContact(
+        ShotSettings& settings,
         const std::vector<ObstacleSnapshot>& obstacles,
         int maxSteps) const
     {
